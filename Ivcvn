@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dating Height Calculator 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111, #222);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Dating Height Calculator 💘</h2>
+  <input type="number" id="height" placeholder="Your height in cm">
+  <button onclick="calculate()">Calculate</button>
+  <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+  var h = parseFloat(document.getElementById("height").value);
+  if (!h || h < 100 || h > 250) {
+    document.getElementById("result").innerText = "Enter valid height (100-250cm)";
+    return;
+  }
+  var min = Math.round(h * 0.9);
+  var max = Math.round(h * 1.1);
+  document.getElementById("result").innerText =
+    "Your dating range: " + min + "cm - " + max + "cm 😏";
+}
+</script>
+
+</body>
+</html>
